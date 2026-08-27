@@ -20,11 +20,10 @@ export default function SuccessModal({ onSubmitAnother }) {
         </div>
 
         <h2 id="success-title" className="mt-5 font-display text-2xl text-ink">
-          Thank You!
+நன்றி!
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink/60">
-          Thank you for taking the time to share your voice. Your kural has
-          been sent to the team.
+          நன்றி! உங்கள் குரல் குழுவிற்கு அனுப்பப்பட்டது.
         </p>
 
         <button
@@ -32,8 +31,8 @@ export default function SuccessModal({ onSubmitAnother }) {
           onClick={onSubmitAnother}
           className="mt-7 w-full rounded-full bg-harbor px-6 py-3 text-sm font-medium text-white transition hover:bg-harbor-dark"
     >
-          Share your kural
-        </button>
+உங்கள் குரலைப் பகிருங்கள்     
+   </button>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export default function TextFeedbackForm({ onSubmit, disabled }) {
         value={text}
         maxLength={MAX_LENGTH}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Tell us what's on your mind…"
+        placeholder="உங்கள் எண்ணங்களைச் சொல்லுங்கள்…"
         rows={6}
         disabled={disabled}
         className="w-full resize-none rounded-2xl border border-mist bg-white p-4 text-[15px] leading-relaxed text-ink placeholder:text-ink/35 shadow-sm transition focus:border-harbor focus:outline-none focus:ring-2 focus:ring-harbor/15 disabled:opacity-60"
@@ -36,8 +36,8 @@ export default function TextFeedbackForm({ onSubmit, disabled }) {
           disabled={disabled || !text.trim()}
           className="rounded-full bg-harbor px-6 py-2.5 text-sm font-medium text-white transition hover:bg-harbor-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Send feedback
-        </button>
+உங்கள் உரையைப் பகிருங்கள்     
+   </button>
       </div>
     </form>
   );

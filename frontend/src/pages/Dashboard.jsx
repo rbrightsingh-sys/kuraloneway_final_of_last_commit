@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -10,7 +10,7 @@ import {
 } from "recharts";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
-import { ENDPOINTS, DASHBOARD_REFRESH_MS } from "../config/api";
+import { API_BASE_URL, ENDPOINTS, DASHBOARD_REFRESH_MS } from "../config/api";
 
 const PAGE_SIZE = 10;
 
@@ -157,6 +157,7 @@ function RecentFeed({ items }) {
               <p className="mt-1.5 line-clamp-2 text-sm text-ink/80">
                 {item.summary || item.transcript_text || (item.error ?? "—")}
               </p>
+              <AudioPlayback audioUrl={item.audio_url} />
               <p className="mt-1.5 text-xs text-ink/35">{formatTimestamp(item.created_at)}</p>
             </li>
           ))}
@@ -411,6 +412,7 @@ function SubmissionsTable({
                     title={item.summary || item.error || ""}
                   >
                     {item.summary || (item.status === "failed" ? item.error : "—")}
+                    <AudioPlayback audioUrl={item.audio_url} />
                   </td>
                 </tr>
               ))
@@ -460,7 +462,7 @@ export default function Dashboard() {
   const loadStatsAndRecent = useCallback(async () => {
     const [statsRes, recentRes] = await Promise.all([
       fetch(ENDPOINTS.dashboardStats),
-      fetch(ENDPOINTS.dashboardSubmissions({ page: 1, page_size: 5 })),
+      fetch(ENDPOINTS.dashboardSubmissions({ page: 1, page_size: 10 })),
     ]);
     if (!statsRes.ok || !recentRes.ok) throw new Error("Failed to load dashboard data.");
     const statsData = await statsRes.json();
@@ -585,6 +587,48 @@ export default function Dashboard() {
       </main>
 
       <Footer />
+    </div>
+  );
+}
+
+function AudioPlayback({ audioUrl }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  if (!audioUrl) return null;
+
+  const playbackUrl = audioUrl.startsWith("http")
+    ? audioUrl
+    : `${API_BASE_URL}${audioUrl}`;
+
+  const togglePlayback = () => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play().catch(() => setIsPlaying(false));
+    }
+    setIsPlaying((playing) => !playing);
+  };
+
+  return (
+    <div className="mt-3 flex items-center gap-2">
+      <audio
+        ref={audioRef}
+        src={playbackUrl}
+        preload="metadata"
+        onEnded={() => setIsPlaying(false)}
+        onPause={() => setIsPlaying(false)}
+      />
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={isPlaying ? "Pause audio" : "Play audio"}
+        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-harbor text-white transition hover:bg-harbor/90"
+      >
+        {isPlaying ? "||" : "▶"}
+      </button>
+      <span className="text-xs text-ink/45">Audio feedback</span>
     </div>
   );
 }

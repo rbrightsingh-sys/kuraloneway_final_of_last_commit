@@ -165,7 +165,7 @@ export default function EnterpriseInfo({
         <div className="absolute -right-6 -bottom-6 h-48 w-48 rounded-full bg-[rgb(var(--maroon))]/15 blur-[100px]" />
       </div>
 
-      <div className="ebf-root relative overflow-hidden rounded-[28px] border border-[rgb(var(--maroon))]/15 bg-[rgb(var(--paper))]/95 shadow-[0_20px_60px_-25px_rgba(107,30,43,0.35)] backdrop-blur-xl">
+      <div className="ebf-root relative overflow-hidden rounded-[28px] border border-[rgb(var(--maroon))]/15 shadow-[0_20px_60px_-25px_rgba(107,30,43,0.35)] backdrop-blur-xl">
         {/* Top ornament strip */}
         <div className="h-2 w-full bg-gradient-to-r from-[rgb(var(--maroon))] via-[rgb(var(--gold))] to-[rgb(var(--thread))]" />
 

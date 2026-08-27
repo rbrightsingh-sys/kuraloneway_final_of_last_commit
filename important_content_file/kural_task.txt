@@ -1,0 +1,17 @@
+title name ->kural.ai
+logo->need to attached
+content need to change 
+font size 1.75 rem
+2 line provide by sir
+abouts us->values us change it 
+mving voice tamil andenglish
+
+customers language to your language 
+
+
+task 2
+remove the exploreproducts 
+in kural oneway 
+change the outbound to inbound
+image path check it
+

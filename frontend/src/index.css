@@ -24,3 +24,108 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+@media (max-width: 767px) {
+  .mobile-voice-shell {
+    background: linear-gradient(145deg, #149f96 0%, #087d7c 100%);
+    color: #fff;
+  }
+
+  .mobile-voice-header {
+    display: none;
+  }
+
+  .mobile-voice-shell main {
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .mobile-client-card {
+    width: min(100%, 370px);
+    margin-bottom: 3rem;
+    padding: 1rem 1.25rem;
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(91, 203, 190, 0.3);
+    box-shadow: 0 14px 24px rgba(0, 67, 72, 0.12);
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-client-logo {
+    background: #ff793d;
+    color: #fff;
+  }
+
+  .mobile-client-name,
+  .mobile-client-description {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .mobile-client-description {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .mobile-mic-stage {
+    width: 15rem;
+    height: 15rem;
+  }
+
+  .mobile-mic-button {
+    width: 15rem;
+    height: 15rem;
+    background: #ff793d;
+    box-shadow: 0 18px 35px rgba(0, 67, 72, 0.18);
+  }
+
+  .mobile-mic-button:hover {
+    background: #ff6d2d;
+  }
+
+  .mobile-status {
+    margin-top: 3.75rem;
+  }
+
+  .mobile-status p:first-child {
+    max-width: 20rem;
+    color: #fff;
+    font-size: 2.35rem;
+    line-height: 1.05;
+  }
+
+  .mobile-status p:last-child {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1rem;
+  }
+
+  .mobile-text-toggle {
+    width: min(100%, 370px);
+    min-height: 8.5rem;
+    margin-top: 3.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .mobile-text-toggle svg {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .mobile-voice-footer {
+    display: block;
+  }
+
+  .mobile-voice-footer footer {
+    height: 4.5rem;
+    padding: 0;
+  }
+
+  .mobile-voice-footer footer > div {
+    bottom: 0.85rem;
+  }
+
+  .mobile-voice-footer footer > div > span {
+    color: rgba(255, 255, 255, 0.78);
+  }
+}

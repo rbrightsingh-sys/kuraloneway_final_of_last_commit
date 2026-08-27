@@ -1,0 +1,4 @@
+here we are trying to process the audio from the frontend and backend
+but audio is captured but from it audio is not coming out as it is expected
+no sound is produced,
+remaining part of the transcript and summarize is not working 

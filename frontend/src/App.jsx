@@ -13,9 +13,8 @@ import TranslatedPhrasesPanel from "./components/TranslatedPhrasesPanel.jsx";
 import EnterpriseInfo from "./components/Enterpriseinfo.jsx";
 import EnterpriseFeedbackBanner from "./components/EnterpriseFeedbackBanner.jsx";
 import { useVoiceRecorder } from "./hooks/useVoiceRecorder.js";
-import { useJobPolling } from "./hooks/useJobPolling.js";
 import { ENDPOINTS } from "./config/api";
-
+import clientLogo from "./image.png"; // Adjust the path to your image file
 // "ready" | "recording" | "uploading" | "processing" | "success" | "error"
 const INITIAL_FLOW_STATE = "ready";
 
@@ -24,8 +23,6 @@ export default function App() {
   const [flowState, setFlowState] = useState(INITIAL_FLOW_STATE);
   const [uploadError, setUploadError] = useState(null);
   const [userGeo, setUserGeo] = useState(null);
-
-  const { status: pollStatus, error: pollError, pollJob, reset: resetPolling } = useJobPolling();
 
   const requestUserGeo = useCallback(() => {
     if (!navigator.geolocation) {
@@ -128,14 +125,21 @@ export default function App() {
         const data = await res.json();
         if (!data.job_id) throw new Error("No job id returned by server.");
 
-        setFlowState("processing");
-        pollJob(data.job_id);
+        if (data.status === "failed") {
+          setUploadError(data.message || "We couldn't process your feedback. Please try again.");
+          setFlowState("error");
+          return;
+        }
+
+        // The backend stores the record for batch processing and returns an
+        // immediate success acknowledgment instead of starting a polling loop.
+        setFlowState("success");
       } catch (err) {
         setUploadError(err.message || "Something went wrong while uploading. Please try again.");
         setFlowState("error");
       }
     },
-    [pollJob, requestUserGeo, userGeo]
+    [requestUserGeo, userGeo]
   );
 
   const handleAudioReady = useCallback(
@@ -162,16 +166,8 @@ export default function App() {
     permissionError,
     startRecording,
     stopRecording,
+    clearPermissionError,
   } = useVoiceRecorder({ onRecordingComplete: handleAudioReady });
-
-  // Reflect polling status into the overall flow state.
-  useEffect(() => {
-    if (pollStatus === "completed") setFlowState("success");
-    if (pollStatus === "failed") {
-      setUploadError(pollError || "We couldn't process your feedback. Please try again.");
-      setFlowState("error");
-    }
-  }, [pollStatus, pollError]);
 
   const handleRecordClick = () => {
     if (isRecording) {
@@ -181,16 +177,28 @@ export default function App() {
     }
   };
 
+  const handleModeToggle = () => {
+    if (isRecording) {
+      stopRecording();
+    }
+
+    const nextMode = mode === "voice" ? "text" : "voice";
+    setMode(nextMode);
+    setFlowState("ready");
+    setUploadError(null);
+    clearPermissionError();
+  };
+
   const handleReset = () => {
     setFlowState("ready");
     setUploadError(null);
-    resetPolling();
+    clearPermissionError();
   };
 
   const showRecordUI = mode === "voice" && (flowState === "ready" || flowState === "recording");
   const showProcessingUI = flowState === "uploading" || flowState === "processing";
   const showTextForm = mode === "text" && (flowState === "ready" || flowState === "error");
-  const combinedError = permissionError || uploadError;
+  const combinedError = mode === "voice" ? permissionError || uploadError : uploadError;
 
   // Drives the right-side voice-flow animation off the real submission lifecycle.
   const submissionStatus =
@@ -201,8 +209,10 @@ export default function App() {
       : "idle";
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <Header />
+    <div className="mobile-voice-shell flex min-h-screen flex-col bg-paper">
+      <div className="mobile-voice-header">
+        <Header />
+      </div>
 
       {/* Ambient side panels — decorative, hidden below xl so they never
           compete with the core flow on smaller screens. */}
@@ -217,9 +227,9 @@ export default function App() {
     
       </aside>
 
-      <main className="flex flex-1 flex-col items-center justify-center px-6">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 md:px-6">
         <div className="flex w-full flex-col items-center">
-          {showProcessingUI && <ProcessingState />}
+          {showProcessingUI && <ProcessingState mode={mode} />}
 
           {showRecordUI && !showProcessingUI && (
             <>
@@ -229,10 +239,10 @@ export default function App() {
   onClick={handleRecordClick}
   disabled={showProcessingUI}
   client={{
-    name: "Pothys",
-    description: "Help Pothys improve their shopping experience.",
-    logoUrl: "" // optional — falls back to initials avatar if omitted
-  }}
+    name: "ஸ்ரீ சுடலை ஆண்டவர் திருக்கோயில் ",
+    description: "ஆவணிப் பெருங்கொடை விழா 2026",
+    logoUrl: clientLogo
+      }}
 />
               <StatusCaption state={isRecording ? "recording" : "ready"} />
             </>
@@ -244,16 +254,18 @@ export default function App() {
 
           <ErrorBanner message={combinedError} onRetry={combinedError ? handleReset : undefined} />
 
-          {!showProcessingUI && flowState !== "success" && (
+          {!showProcessingUI && flowState !== "success" && !isRecording && (
             <TextFallbackToggle
               mode={mode}
-              onToggle={() => setMode((m) => (m === "voice" ? "text" : "voice"))}
+              onToggle={handleModeToggle}
             />
           )}
         </div>
       </main>
 
-      <Footer />
+      <div className="mobile-voice-footer">
+        <Footer />
+      </div>
 
       {flowState === "success" && <SuccessModal onSubmitAnother={handleReset} />}
     </div>

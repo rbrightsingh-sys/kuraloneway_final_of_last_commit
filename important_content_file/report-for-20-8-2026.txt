@@ -1,0 +1,15 @@
+font should be bold,
+
+box should be removed
+
+all the text should be in tamil
+
+tap to share kural text should be changed
+
+30's second you should speak in tamil
+
+powered by kural.ai
+
+testing with mutlitple input 
+
+create and explore the bona account

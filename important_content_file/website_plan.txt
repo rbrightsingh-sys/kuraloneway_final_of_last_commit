@@ -1,0 +1,16 @@
+
+Link:
+
+https://www.hostinger.com/in/pricing
+https://www.squarespace.com/pricing
+
+
+
+1)domain name is already is purchased 
+2)vercel free hosting with our domain name
+3)for backend we will use the render free
+4)for storage we will use mongodb cloud storage free
+for llm model we use only render so no issues 
+only api is used
+
+so full hosting will be free only

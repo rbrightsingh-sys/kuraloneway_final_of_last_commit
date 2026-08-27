@@ -1,11 +1,11 @@
 const COPY = {
   ready: {
-    title: "Tap to share your Kural",
-    subtitle: "Up to 30 seconds. We're listening.",
+    title: "உங்கள் கருத்தை குரலில் பதிவு செய்யுங்கள்.",
+    subtitle: "30 வினாடிகள் வரை. கேட்கிறோம்.",
   },
   recording: {
-    title: "Recording…",
-    subtitle: "Tap the square to finish early.",
+    title: "பதிவு..",
+    subtitle: "முடிக்க சதுரத்தைத் தட்டவும்.",
   },
 };
 
@@ -13,9 +13,14 @@ export default function StatusCaption({ state }) {
   const { title, subtitle } = COPY[state] ?? COPY.ready;
 
   return (
-    <div className="mt-7 text-center animate-fade-up">
-      <p className="font-display text-2xl text-ink">{title}</p>
-      <p className="mt-1.5 text-sm text-ink/55">{subtitle}</p>
+    <div className="mobile-status mt-5 px-4 text-center animate-fade-up">
+      <p className="font-display text-lg font-bold leading-snug text-ink">
+        {title}
+      </p>
+      <p className="mt-1 text-[11px] font-bold leading-tight text-ink/55">
+        {subtitle}
+      </p>
     </div>
   );
 }
+

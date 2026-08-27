@@ -34,6 +34,10 @@ export function useVoiceRecorder({ onRecordingComplete } = {}) {
     }
   }, []);
 
+  const clearPermissionError = useCallback(() => {
+    setPermissionError(null);
+  }, []);
+
   const startRecording = useCallback(async () => {
     setPermissionError(null);
     chunksRef.current = [];
@@ -89,5 +93,6 @@ export function useVoiceRecorder({ onRecordingComplete } = {}) {
     permissionError,
     startRecording,
     stopRecording,
+    clearPermissionError,
   };
 }

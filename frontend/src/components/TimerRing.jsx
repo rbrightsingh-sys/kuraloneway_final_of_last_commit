@@ -20,7 +20,7 @@ export default function TimerRing({ secondsLeft, size = 200 }) {
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      className="pointer-events-none absolute inset-0"
+      className="pointer-events-none absolute inset-0 h-full w-full"
       aria-hidden="true"
     >
       <circle

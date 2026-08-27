@@ -1,0 +1,4 @@
+1)custom field for name ,phone no
+2) different context with testing product
+3)textile shoping comments
+4)limitation need to add in documentation
